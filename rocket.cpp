@@ -57,8 +57,90 @@ void rounded_box(float x_box, float y_box, float b_width, float b_height, float 
 /*--------------------------------------------------------------------------------------------------------------------------------------------------------------------*/
 /*--------------------------------------------------------------------------------------------------------------------------------------------------------------------*/
 
+    /*Constants*/
+
+constexpr float X_AXIS_LENGTH = 1000.f, Y_AXIS_LENGTH = 950.f,
+                
+                X_TEXT = 1200.f,
+                X_STATUS_NUMBERS = 1830.f,
+
+                GAP_STATUS = 50.f,
+                GAP_CONTROL = 60.f,
+                GAP_OPTIONS = 60.f,
+
+                Y_STATUS = 100.f,
+                Y_CONTROLS = Y_STATUS + GAP_STATUS * 4 + TEXT_SIZE + 52.f,
+                Y_OPTIONS = Y_CONTROLS + GAP_CONTROL * 5 + TEXT_SIZE + 60.f,
+                Y_BOTTOM_BUTTONS = Y_OPTIONS + GAP_OPTIONS + TEXT_SIZE + 70.f;
+
+/*--------------------------------------------------------------------------------------------------------------------------------------------------------------------*/
+
+    /*Variables*/
+
+//Flight information
+static float t = 0.f, thrust_time = 1.5f,                     //Time
+      x = 0.f, y = 0.f,                                //Position
+      vx = 0.f, vy = 0.f, v = 0.f,                     //Velocity
+      vx_estimate = 0.f, vy_estimate = 0.f,            //Velocity estimates for drag
+      v_estimate = 0.f,
+      ax, ay, a,                                       //Acceleration
+      force = 400, mass_rocket = 10, mass_fuel = 10,   //Rocket
+      m0, m1, fuel_per_second,
+      launch_angle = 80 * PI / 180,                    //Angle
+
+//Constants used in calculations for after thrust time ends
+      v_thrust_time_x, v_thrust_time_y,
+      p_thrust_time_x, p_thrust_time_y,
+
+//Drag
+      a_drag_x, a_drag_y,
+      v_drag_x, v_drag_y,
+      p_drag_x, p_drag_y,
+      rho = 1.225f, Cd = 0.4f, r = 0.05f, area,
+
+//Variables for calculate_bounds function
+      height_max, distance_max,
+      velocity_scale_y, velocity_scale_x,
+      time_peak, time_ground,
+
+//Scale and graph
+      origin_x = 110.f, origin_y = 86.f,
+      pixels_per_meter,
+      arrow_length_v, arrow_length_a,
+      num_ticks_x, num_ticks_y;
+
+bool in_air, end_thrust, drag_on = true, currently_typing = false, startup = true;
+int control_typing_state;
+
+
+    /*Screen*/
+
+//Graph
+RectangleShape ticks({});
+RectangleShape x_axis({X_AXIS_LENGTH + 5.f, 5.f});
+RectangleShape y_axis({5.f, -Y_AXIS_LENGTH - 5.f});
+
+/*--------------------------------------------------------------------------------------------------------------------------------------------------------------------*/
+/*--------------------------------------------------------------------------------------------------------------------------------------------------------------------*/
+
 void rocket_sim()
 {    
+    if (startup)
+    {
+        //Axis positions
+        x_axis.setPosition({origin_x - 5.f, 1080.f - origin_y});
+        y_axis.setPosition({origin_x - 5.f, 1085.f - origin_y});
+
+        //Arrow colors
+        v_arrow[0].color = v_arrow[1].color = Color::Cyan;
+        a_arrow[0].color = a_arrow[1].color = Color::Magenta;
+
+        tick_numbers_text.setCharacterSize(20);
+
+        startup = false;
+    }
+    
+    
     //Reset values
     in_air = true;
     end_thrust = true;

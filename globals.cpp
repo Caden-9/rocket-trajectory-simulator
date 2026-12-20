@@ -21,40 +21,7 @@ Vertex v_arrow[2], a_arrow[2];
 
     /*Variables*/
 
-//Flight information
-float dt = 1.f/60.f, t = 0.f, thrust_time = 1.5f,      //Time
-      x = 0.f, y = 0.f,                                //Position
-      vx = 0.f, vy = 0.f, v = 0.f,                     //Velocity
-      vx_estimate = 0.f, vy_estimate = 0.f,            //Velocity estimates for drag
-      v_estimate = 0.f,
-      ax, ay, a,                                       //Acceleration
-      force = 400, mass_rocket = 10, mass_fuel = 10,   //Rocket
-      m0, m1, fuel_per_second,
-      launch_angle = 80 * PI / 180;                    //Angle
-
-//Constants used in calculations for after thrust time ends
-float v_thrust_time_x, v_thrust_time_y,
-      p_thrust_time_x, p_thrust_time_y;
-
-//Drag
-float a_drag_x, a_drag_y,
-      v_drag_x, v_drag_y,
-      p_drag_x, p_drag_y,
-      rho = 1.225f, Cd = 0.4f, r = 0.05f, area;
-
-//Variables for calculate_bounds function
-float height_max, distance_max,
-          velocity_scale_y, velocity_scale_x,
-          time_peak, time_ground;
-
-//Scale and graph
-float origin_x = 110.f, origin_y = 86.f,
-      pixels_per_meter,
-      arrow_length_v, arrow_length_a,
-      num_ticks_x, num_ticks_y;
-
-bool in_air, end_thrust, drag_on = true, currently_typing = false;
-int control_typing_state;
+float dt = 1.f/60.f;
 
 /*--------------------------------------------------------------------------------------------------------------------------------------------------------------------*/
 
@@ -82,11 +49,6 @@ Text tick_numbers_text(roboto);
 std::string current_control_text;
 std::string previous_control_text;
 std::stringstream stf, srm, sfm, stt, sla;
-
-//Graph
-RectangleShape ticks({});
-RectangleShape x_axis({X_AXIS_LENGTH + 5.f, 5.f});
-RectangleShape y_axis({5.f, -Y_AXIS_LENGTH - 5.f});
 
 //Rounded boxes function
 RectangleShape box({});
@@ -123,15 +85,6 @@ int globals()
     heading_text.setFillColor(UI_BLUE);
     seperator.setFillColor(UI_GREY);
     pm_seperator.setFillColor(UI_GREY);
-    tick_numbers_text.setCharacterSize(20);
-
-    //Axis positions
-    x_axis.setPosition({origin_x - 5.f, 1080.f - origin_y});
-    y_axis.setPosition({origin_x - 5.f, 1085.f - origin_y});
-
-    //Arrow colors
-    v_arrow[0].color = v_arrow[1].color = Color::Cyan;
-    a_arrow[0].color = a_arrow[1].color = Color::Magenta;
-
+    
     return 0;
 }
