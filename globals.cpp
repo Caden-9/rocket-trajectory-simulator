@@ -1,5 +1,16 @@
 #include "globals.h"
 
+#include <SFML/Graphics.hpp>
+#include <SFML/System.hpp>
+#include <SFML/Window.hpp>
+
+#include <iostream>
+#include <string>
+#include <sstream>
+#include <vector>
+
+using namespace sf;
+
 /*--------------------------------------------------------------------------------------------------------------------------------------------------------------------*/
 
 //Path points for graph and vertex points for arrows
@@ -93,3 +104,34 @@ FloatRect bounds;
 float y_for_control_boxes, height_for_control_boxes;
 
 /*--------------------------------------------------------------------------------------------------------------------------------------------------------------------*/
+
+//Set other values
+int globals()
+{
+    //Window
+    window.setFramerateLimit(1/dt);
+
+    //Text
+    if (!roboto.openFromFile("Fonts/Roboto-Regular.ttf"))
+    {
+        std::cerr << "Failed to load font\n";
+        return 1;
+    }
+
+    standard_text.setCharacterSize(TEXT_SIZE);
+    heading_text.setCharacterSize(HEADING_SIZE);
+    heading_text.setFillColor(UI_BLUE);
+    seperator.setFillColor(UI_GREY);
+    pm_seperator.setFillColor(UI_GREY);
+    tick_numbers_text.setCharacterSize(20);
+
+    //Axis positions
+    x_axis.setPosition({origin_x - 5.f, 1080.f - origin_y});
+    y_axis.setPosition({origin_x - 5.f, 1085.f - origin_y});
+
+    //Arrow colors
+    v_arrow[0].color = v_arrow[1].color = Color::Cyan;
+    a_arrow[0].color = a_arrow[1].color = Color::Magenta;
+
+    return 0;
+}
