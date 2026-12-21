@@ -120,6 +120,10 @@ RectangleShape ticks({});
 RectangleShape x_axis({X_AXIS_LENGTH + 5.f, 5.f});
 RectangleShape y_axis({5.f, -Y_AXIS_LENGTH - 5.f});
 
+//Path points for graph and vertex points for arrows
+static VertexArray path(PrimitiveType::LineStrip);
+Vertex v_arrow[2], a_arrow[2];
+
 /*--------------------------------------------------------------------------------------------------------------------------------------------------------------------*/
 /*--------------------------------------------------------------------------------------------------------------------------------------------------------------------*/
 

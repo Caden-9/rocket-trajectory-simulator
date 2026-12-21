@@ -13,12 +13,6 @@ using namespace sf;
 
 /*--------------------------------------------------------------------------------------------------------------------------------------------------------------------*/
 
-//Path points for graph and vertex points for arrows
-VertexArray path(PrimitiveType::LineStrip);
-Vertex v_arrow[2], a_arrow[2];
-
-/*--------------------------------------------------------------------------------------------------------------------------------------------------------------------*/
-
     /*Variables*/
 
 float dt = 1.f/60.f;
@@ -85,6 +79,6 @@ int globals()
     heading_text.setFillColor(UI_BLUE);
     seperator.setFillColor(UI_GREY);
     pm_seperator.setFillColor(UI_GREY);
-    
+
     return 0;
 }
