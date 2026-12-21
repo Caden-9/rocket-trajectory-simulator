@@ -79,6 +79,6 @@ int globals()
     heading_text.setFillColor(UI_BLUE);
     seperator.setFillColor(UI_GREY);
     pm_seperator.setFillColor(UI_GREY);
-
+    
     return 0;
 }
